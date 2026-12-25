@@ -69,3 +69,33 @@
 
 ## 演示截图
 
+![断网打开栖居，查看四个房间、客厅控制面板和全屋能耗排行](docs/demo.png)
+
+## 自动化测试
+
+在仓库根目录运行以下命令。测试使用 Node.js 内置模块，已在 Node.js 18.19.1 验证，无需安装依赖。只体验页面时无需 Node.js。
+
+```sh
+node --test
+```
+
+| 测试文件 | 验证内容 |
+| --- | --- |
+| [devices.test.js](tests/devices.test.js) | 独立房间控制、亮度恢复、状态记忆和损坏记录回退 |
+| [commands.test.js](tests/commands.test.js) | 中文数字与全角输入、房间范围、调光边界和错误指令 |
+| [scenes.test.js](tests/scenes.test.js) | 四种场景的设备联动、选中房间和按钮与指令的一致性 |
+| [energy.test.js](tests/energy.test.js) | 实时功率、按时间累计的用电量、峰值与设备排行 |
+| [offline.test.js](tests/offline.test.js) | 内嵌脚本、样式、图标和房间图与源文件一致 |
+
+可用 `node --test tests/commands.test.js` 单独运行一组。逻辑测试在模拟的浏览器环境中执行原版 `app.js`。实际布局、动画和曲线绘制可按下方步骤在浏览器中检查。
+
+## Build with Codex 提交说明
+
+**提交仓库**时保留 `index.html`、`app.js`、`style.css`、`assets/`、`tests/`、`docs/` 和根目录的 Markdown 文件。评审可以从 [Codex Evidence Pack](CODEX_EVIDENCE.md) 查看三段构建过程、提示词要点和验证结果。[AGENTS.md](AGENTS.md) 说明了源码与离线页面的同步方式。
+
+**演示时**只需将 `index.html` 复制到空目录，断网打开即可。建议按下列顺序演示，避免上次保存的状态影响结果。
+
+1. 点击「回家」，确认开启 9 台设备。输入「把客厅灯调暗」，客厅亮度从 80% 降到 60%。
+2. 输入「开启观影模式」，确认客厅灯变为 18% 暖光、窗帘关闭，全屋只剩客厅灯和空调开启。
+3. 点击「离家」，确认实时功率降至 0 W。输入「客厅灯调到 50%」，再调到 100%，观察功率从 30 W 升至 60 W。点击概览功率查看曲线与排行。
+
